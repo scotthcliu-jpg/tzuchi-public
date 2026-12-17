@@ -7,7 +7,7 @@ export const SBTI_2040 = Object.freeze({
   completedChillers: 243.4,
   // 2026-11-06 起改以各據點 2025 盤查冷媒逸散上限計（R-22 約 588＋R-134a 約 281，取整 870）；排序頁各列仍為 1 kg/RT 理論估算（合計 980.5），僅供排序
   pendingChillerScope1: 870,
-  pendingChillerScope2: 3128.0,
+  pendingChillerScope2: 3125.4, // 6,340 RT × 0.49296；2026-12-18 由 3128.0（舊係數 0.4934 殘留）更正
   // 2026-11-13 新增、2026-12-01 加入 11 月：Scope2 理論上限的實測實現率。花蓮 2026 年 5–11 月實測 141.1（下限）～全年上緣估約 155 tCO₂e（12 月照 11 月下旬、4 月同 5 月），除以同一排序公式值（除役 1,250 RT × 0.49296 ＝ 616.2）＝約 23%～25%；桃園主機對主機實測 2.8 ÷（160 RT × 0.49296 ＝ 78.9）＝約 4%。花蓮升定版或有第三場實測時重算
   pendingChillerScope2RealizationLow: 0.23,
   pendingChillerScope2RealizationHigh: 0.25,
