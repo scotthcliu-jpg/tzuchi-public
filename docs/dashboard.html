@@ -230,7 +230,7 @@
       <h1 class="header-title">慈濟慈善基金會<br><em>SBTi 淨零減碳路徑</em>執行儀表板</h1>
       <div class="header-sub">23 會所 · 基準年 2024 · 1.5°C 科學目標 · 2030 年達標</div>
     </div>
-    <div class="header-date">更新：2026.12.17</div>
+    <div class="header-date">更新：2026.12.21</div>
   </div>
   <div class="header-links">
     <a class="hlink" href="index.html">📊 能管委員會報告</a>
@@ -278,7 +278,7 @@
 <!-- ╔══ TAB NAV ══╗ -->
 <div class="tabnav">
   <button class="tab-btn active" onclick="switchTab('progress', this)">📋 執行進度總覽</button>
-  <button class="tab-btn" onclick="switchTab('2040', this)">🎯 2040 SBTi 目標推算</button>
+  <button class="tab-btn" onclick="switchTab('2040', this)">🎯 2040 目標推算與邁向 2050</button>
 </div>
 
 <!-- ╔══ MAIN GRID ══╗ -->
@@ -576,7 +576,7 @@
     <div class="scenario-row"><span style="opacity:.4;">（Scope2 節電效益未確定兌現，不計入）</span><span class="v" style="opacity:.4;">—</span></div>
     <div class="scenario-result">
       <div class="big" data-sbti="scenario.conservative-result"></div>
-      <div class="vs">vs 2040目標 <span data-sbti="scenario.target-2040"></span> → ⚠️ <span data-sbti="scenario.conservative-gap"></span> tCO₂e，需 LED／公務車電動化等行動補上</div>
+      <div class="vs">vs 2040目標 <span data-sbti="scenario.target-2040"></span> → ⚠️ <span data-sbti="scenario.conservative-gap"></span> tCO₂e，缺口主要靠擴大綠電覆蓋（見下方〈邁向 2050〉）</div>
     </div>
   </div>
 
@@ -612,10 +612,49 @@
       <div class="item">
         <span class="item-icon">🎯</span>
         <div class="item-main">
-          <div class="item-title">建議：LED 汰換已初步估算，盡快量化公務車電動化</div>
-          <div class="item-detail">LED 汰換已有初步估算（見 Step 3），公務車電動化仍待量化；兩者是補保守情境缺口的著力點，可讓 2040 達標不完全依賴冰機 Scope2 理論值兌現</div>
+          <div class="item-title">建議：缺口主要靠擴大綠電覆蓋；LED 與公務車電動化照常推進</div>
+          <div class="item-detail">LED 汰換已有初步估算（見 Step 3），公務車電動化仍待量化；兩者照常推進，但量級補不滿缺口，缺口主要靠擴大綠電覆蓋（見下方〈邁向 2050〉①），讓 2040 達標不依賴冰機 Scope2 理論值兌現</div>
           <div class="item-badges"><span class="badge badge-orange">電動化待量化</span><span class="badge badge-gray">優先補強項目</span></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 邁向 2050（2026-12-21 新增，同第 3 次能管會議程〈邁向 2050〉） -->
+  <div class="card white full">
+    <div class="card-head">
+      <span class="card-head-icon">🌏</span>
+      邁向 2050（範疇一＋二＋三淨零）：三件結構性的事
+    </div>
+    <div class="card-body" style="padding:18px 20px;">
+      <div style="font-size:14px;color:var(--dark);line-height:1.8;margin-bottom:10px;">
+        2024 年基準 9,175 tCO₂e 中，<strong>外購電占 80%</strong>（範疇二 7,327）、<strong>冷媒逸散占 15%</strong>（1,421，為範疇一 1,848 的 77%）；另有<strong>範疇三約 3,750</strong>（全量 12,929 減範疇一加二）。實測實現率情境的 2040 年結果中，大部分是尚未由綠電覆蓋的用電。
+      </div>
+      <div class="item">
+        <span class="item-icon">⚡</span>
+        <div class="item-main">
+          <div class="item-title">① 綠電由「抵掉一部分」走到「覆蓋全部用電」</div>
+          <div class="item-detail">太陽能全部到位約覆蓋 23 會所用電三成六（2,635 ÷ 0.474 ≈ 556 萬度，對 2024 年約 1,545 萬度）。其餘依序以控制用電總量、自建太陽能做到可用屋頂上限（每噸約省 5,270 元）、外購綠電補足（每噸約多付 3,032 元）。用電總量每增加 1%，約需多 15 萬度綠電抵銷 ⇒ 各場抄表總度數（含轉供）列入每年檢視。</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="item-icon">❄️</span>
+        <div class="item-main">
+          <div class="item-title">② 每次換機都以 2050 年規格採購</div>
+          <div class="item-detail">冰機約 20 年一換，2027–2035 年汰換的設備就是 2050 年仍在運轉的設備；冷媒排放也只會隨換機下降。每場照「實測定噸、低 GWP 冷媒、部分負載效率書面、驗收量測並接回監測」辦理，並整理為新建與重大修繕的空調能源規格。</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="item-icon">🧭</span>
+        <div class="item-main">
+          <div class="item-title">③ 範疇三與殘餘排放於 2035 年前定方向</div>
+          <div class="item-detail">兩者目前尚無量化規劃，但需要多年資料與準備期。先就與能源相關的類別（通勤、志工交通、採購設備）整理定義與資料收集方式，向永續發展組提出建議。</div>
+          <div class="item-badges"><span class="badge badge-gray">待規劃</span></div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--gray-600);margin-top:10px;line-height:1.8;">
+        ※ 本頁各情境固定以電力係數 0.474 計算；盤查則用當年公告係數。自 2026 年起年度減量拆成「實際減量」與「電力係數變動」兩塊報告，係數下降帶來的減少不計為本會成果。<br>
+        ※ 出處：2024 範疇一／二／全量＝《慈濟 2024-2025 永續報告書》p.137（SGS 查證）；三成六、15 萬度、範疇三約 3,750 為依上列數字推算之量級。
       </div>
     </div>
   </div>
