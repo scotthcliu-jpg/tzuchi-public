@@ -4,7 +4,7 @@ export const SBTI_2040 = Object.freeze({
   annualReductionRate: 0.042,
   yearsTo2040: 16,
   solarFullDeployment: 2635,
-  completedChillers: 243.4,
+  completedChillers: 242.1,
   // 2026-11-06 起改以各據點 2025 盤查冷媒逸散上限計（R-22 約 588＋R-134a 約 281，取整 870）；排序頁各列仍為 1 kg/RT 理論估算（合計 980.5），僅供排序
   pendingChillerScope1: 870,
   pendingChillerScope2: 3125.4, // 6,340 RT × 0.49296；2026-12-18 由 3128.0（舊係數 0.4934 殘留）更正
