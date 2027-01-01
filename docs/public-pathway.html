@@ -135,89 +135,23 @@
     margin-bottom: 32px;
   }
 
-  /* 路徑視覺（SVG + HTML 混合）*/
-  .pathway-wrap {
-    position: relative;
-    height: 260px;
-    margin-bottom: 8px;
+  /* 走勢圖（董事會圖底版，固定深色底） */
+  .pfig { background:#0d1822; color:#f3f1e7; border-radius:14px; padding:22px 24px 18px; }
+  .pfig-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+  .pfig-cards > div { border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:17px; line-height:1.35; }
+  .pfig-cards small { display:block; white-space:nowrap; font-size:13px; color:#c9d2d6; }
+  .pfig-cards b { font-size:34px; line-height:1; }
+  .pfig-scroll { overflow-x:auto; }
+  .pfig-scroll svg { display:block; width:100%; min-width:720px; height:auto; max-width:none; }
+  .pfig-legend { display:flex; flex-wrap:wrap; justify-content:space-around; gap:8px 18px; border:1px solid #6b7882; border-radius:10px; padding:9px 14px; margin:10px 0 12px; font-size:14px; }
+  .pfig-legend span { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .pfig p { font-size:13px; line-height:1.7; color:#dfe4e6; }
+  @media (max-width:760px) {
+    .pfig { padding:16px 14px; }
+    .pfig-cards { grid-template-columns:1fr; gap:8px; }
+    .pfig-cards b { font-size:28px; }
+    .pfig-legend { justify-content:flex-start; }
   }
-  .pathway-svg {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* 年份節點 */
-  .nodes {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 20px;
-    align-items: flex-end;
-    height: 100%;
-  }
-  .node {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .node-circle {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--white);
-    z-index: 2;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .node-val {
-    font-size: 15px;
-    font-weight: 800;
-    color: #1A202C;
-    white-space: nowrap;
-  }
-  .node-year {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--gray);
-  }
-  .node-sub {
-    font-size: 10px;
-    color: var(--gray);
-    text-align: center;
-    line-height: 1.4;
-    max-width: 90px;
-  }
-  .node-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-  .badge-green  { background: #D1FAE5; color: #065F46; }
-  .badge-gold   { background: #FEF3C7; color: #92400E; }
-  .badge-target { background: #FEE2E2; color: #991B1B; }
-
-  /* 說明列 */
-  .pathway-legend {
-    display: flex;
-    gap: 24px;
-    margin-top: 12px;
-    font-size: 11px;
-    color: var(--gray);
-    justify-content: center;
-  }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dot  { width: 12px; height: 4px; border-radius: 2px; }
 
   /* ── 行動區塊 ── */
   .actions-section {
@@ -418,134 +352,74 @@
   <!-- ╔═══ 路徑圖 ═══╗ -->
   <div class="pathway-section">
     <div class="section-label">CARBON PATHWAY · 減碳路徑</div>
-    <div class="section-title">Scope 1+2 直接碳排放走勢（公噸 CO₂e）</div>
+    <div class="section-title">碳排放走勢（範疇 1+2｜23 會所｜單位：公噸 CO₂e）</div>
 
-    <!-- SVG 路徑曲線 -->
-    <div class="pathway-wrap">
-      <svg class="pathway-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="pathGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stop-color="#4A5568"/>
-            <stop offset="25%"  stop-color="#003F7D"/>
-            <stop offset="50%"  stop-color="#3B82F6"/>
-            <stop offset="75%"  stop-color="#2A7A4B"/>
-          </linearGradient>
-          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#003F7D" stop-opacity="0.12"/>
-            <stop offset="100%" stop-color="#003F7D" stop-opacity="0.01"/>
-          </linearGradient>
-          <linearGradient id="targetGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#C0392B" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#C0392B" stop-opacity="0.05"/>
-          </linearGradient>
-        </defs>
-
-        <!-- 目標線 6863 → y = (1 - 6863/9500) * 160 + 20 = 44.4 -->
-        <!-- Scale: max=9500, range 160px, offset 20px top -->
-        <!-- y = 180 - (val/9500)*160 -->
-        <!-- 9175 → 22.7 -->
-        <!-- 8327 → 37.1 -->
-        <!-- 7931 → 44.5 -->
-        <!-- 6031 → 78.6 -->
-        <!-- 6863 → 64.1 -->
-
-        <!-- 目標 zone (shaded area above target line) -->
-        <rect x="0" y="64" width="1000" height="136" fill="url(#targetGrad)" rx="0"/>
-
-        <!-- 目標虛線 -->
-        <line x1="0" y1="64" x2="1000" y2="64"
-              stroke="#C0392B" stroke-width="1.8" stroke-dasharray="8 5"/>
-
-        <!-- 面積填充 -->
-        <path d="M 50,23 C 150,28 200,35 300,37 C 380,39 430,43 500,44.5 C 580,46 640,66 750,74 L 750,200 L 50,200 Z"
-              fill="url(#areaGrad)"/>
-
-        <!-- 主路徑曲線 -->
-        <path d="M 50,23 C 150,28 200,35 300,37 C 380,39 430,43 500,44.5 C 580,46 640,66 750,74"
-              fill="none" stroke="url(#pathGrad)" stroke-width="3.5"
-              stroke-linecap="round" stroke-linejoin="round"/>
-
-        <!-- 2030 目標節點 (虛線延伸) -->
-        <path d="M 750,74 L 920,64"
-              fill="none" stroke="#2A7A4B" stroke-width="2.5"
-              stroke-dasharray="6 4" opacity="0.6"/>
-
-        <!-- 節點圓點 -->
-        <!-- 2024: x=50, y=23 -->
-        <circle cx="50"  cy="23" r="8" fill="#4A5568" stroke="white" stroke-width="2"/>
-        <!-- 2025: x=300, y=37 -->
-        <circle cx="300" cy="37" r="9" fill="#003F7D" stroke="white" stroke-width="2"/>
-        <!-- 2026: x=500, y=44.5 -->
-        <circle cx="500" cy="44.5" r="8" fill="#3B82F6" stroke="white" stroke-width="2"/>
-        <!-- 2027: x=750, y=74（180 − 6290/9500×160 ≈ 74.1） -->
-        <circle cx="750" cy="74"   r="11" fill="#2A7A4B" stroke="white" stroke-width="3"/>
-        <!-- star highlight -->
-        <circle cx="750" cy="74"   r="17" fill="#2A7A4B" fill-opacity="0.15" stroke="none"/>
-        <!-- 2030 target: x=920, y=64 -->
-        <circle cx="920" cy="64"   r="8" fill="none" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"/>
-
-        <!-- 目標線標籤 -->
-        <text x="8" y="59" fill="#C0392B" font-size="9" font-weight="700" font-family="'Microsoft JhengHei',sans-serif">2030 目標</text>
-        <text x="8" y="71" fill="#C0392B" font-size="9" font-family="'Microsoft JhengHei',sans-serif">6,863 tCO₂e</text>
-
-        <!-- 超額緩衝標注 -->
-        <line x1="750" y1="64" x2="750" y2="74" stroke="#2A7A4B" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <rect x="758" y="65" width="68" height="18" rx="4" fill="#2A7A4B" fill-opacity="0.9"/>
-        <text x="792" y="77" fill="white" font-size="9" font-weight="700" font-family="'Microsoft JhengHei',sans-serif" text-anchor="middle">超額 573 噸</text>
-      </svg>
-
-      <!-- 節點標籤（絕對定位） -->
-      <div class="nodes">
-        <!-- 2024 -->
-        <div class="node" style="padding-bottom:208px;">
-          <span class="node-val">9,175</span>
-          <span class="node-year">2024</span>
-          <span class="node-sub">基準年<br>（SGS 認證）</span>
-        </div>
-        <!-- 2025 -->
-        <div class="node" style="padding-bottom:186px;">
-          <span class="node-val">8,327</span>
-          <span class="node-year">2025</span>
-          <span class="node-badge badge-green">↓ 9.2% ✅</span>
-        </div>
-        <!-- 2026 -->
-        <div class="node" style="padding-bottom:170px;">
-          <span class="node-val">8,005</span>
-          <span class="node-year">2026</span>
-          <span class="node-sub">預估</span>
-        </div>
-        <!-- 2027 -->
-        <div class="node" style="padding-bottom:123px;">
-          <span class="node-val" style="color:#2A7A4B; font-size:18px;">6,290</span>
-          <span class="node-year" style="color:#2A7A4B; font-weight:900;">2027 🎉</span>
-          <span class="node-badge badge-gold">提前 3 年達標</span>
-        </div>
-        <!-- 2030 -->
-        <div class="node" style="padding-bottom:138px;">
-          <span class="node-val" style="color:#C0392B;">6,863</span>
-          <span class="node-year">2030</span>
-          <span class="node-badge badge-target">科學目標</span>
-        </div>
+    <!-- PATHFIG:START -->
+    <!-- 由 000_Agent/scripts/build_web_path_fig.py 產生，⛔ 勿手改座標 -->
+    <div class="pfig">
+      <div class="pfig-cards">
+        <div style="background:#173f41;"><span>2026 實際進度<small>計至 10 月</small></span><b>6,888</b></div>
+        <div style="background:#2b3645;"><span>2030 目標</span><b>6,863</b></div>
+        <div style="background:#4a3d1f;"><span>2027 推估<small>較 2030 目標低 573 噸</small></span><b style="color:#f3cb74;">6,290</b></div>
       </div>
-    </div><!-- /.pathway-wrap -->
-
-    <div class="pathway-legend">
-      <div class="legend-item">
-        <div class="legend-dot" style="background:#4A5568;"></div>實際數據
+      <div class="pfig-scroll" tabindex="0">
+        <svg viewBox="0 0 1520 604" role="img" aria-label="23 會所碳排放：2024 年 9,175、2025 年 8,327、2026 年實際進度 6,888（計至 10 月）、2027 年推估 6,290，2030 年目標 6,863 公噸" xmlns="http://www.w3.org/2000/svg">
+          <line x1="110" x2="1490" y1="544.0" y2="544.0" stroke="#2b3a46"/>
+          <text x="96" y="553.0" text-anchor="end" font-size="27" fill="#dfe4e6">5,500</text>
+          <line x1="110" x2="1490" y1="479.0" y2="479.0" stroke="#2b3a46"/>
+          <line x1="110" x2="1490" y1="414.0" y2="414.0" stroke="#2b3a46"/>
+          <text x="96" y="423.0" text-anchor="end" font-size="27" fill="#dfe4e6">6,500</text>
+          <line x1="110" x2="1490" y1="349.0" y2="349.0" stroke="#2b3a46"/>
+          <line x1="110" x2="1490" y1="284.0" y2="284.0" stroke="#2b3a46"/>
+          <text x="96" y="293.0" text-anchor="end" font-size="27" fill="#dfe4e6">7,500</text>
+          <line x1="110" x2="1490" y1="219.0" y2="219.0" stroke="#2b3a46"/>
+          <line x1="110" x2="1490" y1="154.0" y2="154.0" stroke="#2b3a46"/>
+          <text x="96" y="163.0" text-anchor="end" font-size="27" fill="#dfe4e6">8,500</text>
+          <line x1="110" x2="1490" y1="89.0" y2="89.0" stroke="#2b3a46"/>
+          <line x1="110" x2="1490" y1="24.0" y2="24.0" stroke="#2b3a46"/>
+          <text x="96" y="33.0" text-anchor="end" font-size="27" fill="#dfe4e6">9,500</text>
+          <line x1="110" x2="110" y1="24" y2="544" stroke="#2b3a46"/><text x="110" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2024</text>
+          <line x1="332" x2="332" y1="24" y2="544" stroke="#2b3a46"/><text x="332" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2025</text>
+          <line x1="554" x2="554" y1="24" y2="544" stroke="#2b3a46"/><text x="554" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2026</text>
+          <line x1="776" x2="776" y1="24" y2="544" stroke="#2b3a46"/><text x="776" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2027</text>
+          <line x1="998" x2="998" y1="24" y2="544" stroke="#2b3a46"/><text x="998" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2028</text>
+          <line x1="1220" x2="1220" y1="24" y2="544" stroke="#2b3a46"/><text x="1220" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2029</text>
+          <line x1="1442" x2="1442" y1="24" y2="544" stroke="#2b3a46"/><text x="1442" y="588" text-anchor="middle" font-size="31" fill="#f3f1e7">2030</text>
+          <polyline points="110,66.3 332,116.4 554,166.5 776,216.6 998,266.7 1220,316.8 1442,366.9" fill="none" stroke="#aeb6bc" stroke-width="4" stroke-dasharray="12 9"/>
+          <circle cx="332" cy="116.4" r="7" fill="#aeb6bc" stroke="#aeb6bc" stroke-width="4"/>
+          <circle cx="554" cy="166.5" r="7" fill="#aeb6bc" stroke="#aeb6bc" stroke-width="4"/>
+          <circle cx="776" cy="216.6" r="7" fill="#aeb6bc" stroke="#aeb6bc" stroke-width="4"/>
+          <circle cx="998" cy="266.7" r="7" fill="#aeb6bc" stroke="#aeb6bc" stroke-width="4"/>
+          <circle cx="1220" cy="316.8" r="7" fill="#aeb6bc" stroke="#aeb6bc" stroke-width="4"/>
+          <line x1="110" x2="1490" y1="366.9" y2="366.9" stroke="#f4776d" stroke-width="3.5" stroke-dasharray="14 9"/>
+          <polyline points="110,66.3 332,176.4 554,363.5" fill="none" stroke="#8fcdf5" stroke-width="6"/>
+          <polyline points="554,363.5 776,441.3" fill="none" stroke="#97ecb0" stroke-width="6" stroke-dasharray="4 8"/>
+          <polyline points="776,441.3 1442,441.3" fill="none" stroke="#97ecb0" stroke-width="5" stroke-dasharray="14 9"/>
+          <circle cx="110" cy="66.3" r="12" fill="#8fcdf5" stroke="#8fcdf5" stroke-width="4"/>
+          <circle cx="332" cy="176.4" r="12" fill="#8fcdf5" stroke="#8fcdf5" stroke-width="4"/>
+          <circle cx="554" cy="363.5" r="12" fill="#8fcdf5" stroke="#8fcdf5" stroke-width="4"/>
+          <circle cx="776" cy="441.3" r="12" fill="#97ecb0" stroke="#97ecb0" stroke-width="4"/>
+          <circle cx="998" cy="441.3" r="8" fill="#0d1822" stroke="#97ecb0" stroke-width="4"/>
+          <circle cx="1220" cy="441.3" r="8" fill="#0d1822" stroke="#97ecb0" stroke-width="4"/>
+          <circle cx="1442" cy="441.3" r="8" fill="#0d1822" stroke="#97ecb0" stroke-width="4"/>
+          <circle cx="1442" cy="366.9" r="12" fill="#f4776d" stroke="#f4776d" stroke-width="4"/>
+          <text x="130" y="54.3" text-anchor="start" fill="#f3f1e7" font-size="36" font-weight="700">9,175</text>
+          <text x="316" y="222.4" text-anchor="end" fill="#f3f1e7" font-size="36" font-weight="700">8,327</text>
+          <text x="568" y="150.5" text-anchor="start" fill="#f3f1e7" font-size="31" font-weight="700">8,404</text>
+          <text x="570" y="311.5" text-anchor="start" fill="#8fcdf5" font-size="44" font-weight="700">6,888</text>
+          <text x="570" y="343.5" text-anchor="start" fill="#8fcdf5" font-size="28" font-weight="700">實際進度（計至 10 月）</text>
+          <text x="776" y="497.3" text-anchor="middle" fill="#97ecb0" font-size="44" font-weight="700">6,290</text>
+          <text x="834" y="495.3" text-anchor="start" fill="#97ecb0" font-size="28" font-weight="700">（推估）</text>
+          <text x="1260" y="491.3" text-anchor="middle" fill="#97ecb0" font-size="28" font-weight="700">假設維持 2027 年水準</text>
+          <text x="1024" y="250.7" text-anchor="start" fill="#dfe4e6" font-size="29" font-weight="400">科學減量軌跡</text>
+          <text x="1442" y="410.9" text-anchor="end" fill="#f4776d" font-size="34" font-weight="700">2030 目標 6,863</text>
+        </svg>
       </div>
-      <div class="legend-item">
-        <div class="legend-dot" style="background:#3B82F6; opacity:.7;"></div>預估值
-      </div>
-      <div class="legend-item">
-        <div class="legend-dot" style="background:#2A7A4B;"></div>提前達標
-      </div>
-      <div class="legend-item">
-        <div class="legend-dot" style="background:#C0392B; height:2px; border-top: 2px dashed #C0392B; background:none;"></div>2030 科學目標
-      </div>
-      <div class="legend-item" style="font-style:italic;">
-        * 2026-2027 為工程估算
-      </div>
+      <div class="pfig-legend"><span><svg width="46" height="16" viewBox="0 0 46 16" aria-hidden="true"><line x1="0" x2="46" y1="8" y2="8" stroke="#8fcdf5" stroke-width="4"/><circle cx="23" cy="8" r="6" fill="#8fcdf5"/></svg>實際</span><span><svg width="46" height="16" viewBox="0 0 46 16" aria-hidden="true"><line x1="0" x2="46" y1="8" y2="8" stroke="#97ecb0" stroke-width="4" stroke-dasharray="4 6"/></svg>2027 推估</span><span><svg width="46" height="16" viewBox="0 0 46 16" aria-hidden="true"><line x1="0" x2="46" y1="8" y2="8" stroke="#97ecb0" stroke-width="4" stroke-dasharray="11 7"/></svg>假設維持</span><span><svg width="46" height="16" viewBox="0 0 46 16" aria-hidden="true"><line x1="0" x2="46" y1="8" y2="8" stroke="#aeb6bc" stroke-width="4" stroke-dasharray="9 6"/></svg>科學減量軌跡</span><span><svg width="46" height="16" viewBox="0 0 46 16" aria-hidden="true"><line x1="0" x2="46" y1="8" y2="8" stroke="#f4776d" stroke-width="4" stroke-dasharray="11 7"/></svg>2030 目標</span></div>
+      <p>2024、2025 年為 SGS 查證值。2026 年＝2025 年查證值減去 1–10 月用電碳排放的同期減量 1,439 噸；其餘月份與燃油、冷媒等直接排放暫以 2025 年計，全年待盤查確認。<br>
+      2027 年為推估：綠電全部到位、以全年計，未計用電增減；2028 年起沒有逐年推估，以虛線假設持平。</p>
     </div>
+    <!-- PATHFIG:END -->
   </div><!-- /.pathway-section -->
 
   <!-- ╔═══ 行動組合 ═══╗ -->
@@ -568,7 +442,7 @@
       <div class="action-card chiller">
         <span class="action-icon">❄️</span>
         <div class="action-title">高效節能冰水系統</div>
-        <div class="action-co2 chiller-c">242</div>
+        <div class="action-co2 chiller-c">250</div>
         <div class="action-unit">公噸 CO₂e / 年（三所已啟用）</div>
         <div class="action-desc">花蓮・新店・桃園<br>節能改善＋低碳冷媒替換<br>以節電為主、冷媒逐步低碳化</div>
       </div>

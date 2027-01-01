@@ -498,9 +498,8 @@
       <div class="pathway">
         <!-- 以 CSS 繪製橫條圖，最大值 9,175，高度 200px -->
         <div class="bars-wrap">
-          <!-- 目標線：6863/9175 = 74.8%，距底端 = 200*(1-0.748) = 50.4px -->
-          <div class="target-line" style="bottom: 50px;">
-            <span class="target-label">2030 目標 6,863</span>
+          <!-- 目標線：長條底部距容器底 50px（年份標籤區）＋ 6863/9175 × 200 = 150px → 200px -->
+          <div class="target-line" style="bottom: 200px;">
           </div>
 
           <!-- 2024 基準 9175 / 9175 = 100% → 200px -->
@@ -519,18 +518,17 @@
             <div class="bar-sublabel">實際值 ✅</div>
           </div>
 
-          <!-- 2026 預估 7931 / 9175 = 86.4% → 173px -->
+          <!-- 2026 實際進度（計至 10 月）6888 / 9175 = 75.1% → 150px；8,327 − 1,439 -->
           <div class="bar-group">
-            <div class="bar-value">8,005</div>
-            <div class="bar" style="height:173px; background:#3B82F6; opacity:0.8;"></div>
+            <div class="bar-value">6,888</div>
+            <div class="bar" style="height:150px; background:#3B82F6; opacity:0.8;"></div>
             <div class="bar-label">2026</div>
-            <div class="bar-sublabel">預估</div>
+            <div class="bar-sublabel">計至 10 月</div>
           </div>
 
           <!-- 2027 預估 6290 / 9175 = 68.6% → 137px -->
           <div class="bar-group">
-            <div class="bar-value" style="color:#2A7A4B; font-size:12px;">6,290 🎉</div>
-            <div class="bar" style="height:137px; background:#2A7A4B;"></div>
+            <div class="bar" style="height:137px; background:#2A7A4B; color:#fff; font-size:14px; font-weight:700; text-align:center; padding-top:8px; box-sizing:border-box;">6,290</div>
             <div class="bar-label">2027</div>
             <div class="bar-sublabel">太陽能全到位</div>
           </div>
@@ -555,19 +553,19 @@
             <div class="legend-dot" style="background:#2563EB;"></div> 已實現
           </div>
           <div class="legend-item">
-            <div class="legend-dot" style="background:#3B82F6; opacity:0.8;"></div> 預估值
+            <div class="legend-dot" style="background:#3B82F6; opacity:0.8;"></div> 實際進度
           </div>
           <div class="legend-item">
             <div class="legend-dot" style="background:#2A7A4B;"></div> 提前達標
           </div>
           <div class="legend-item">
-            <div class="legend-dot" style="background:#FCA5A5; border:2px dashed #C0392B;"></div> 科學目標
+            <div class="legend-dot" style="background:#FCA5A5; border:2px dashed #C0392B;"></div> 2030 科學目標（紅虛線）
           </div>
         </div>
       </div>
 
       <p style="margin-top:12px; font-size:12px; color:var(--gray-600);">
-        ※ 2026、2027 為工程估算預估值。2027 估算基於太陽能案場全數到位，以及已完成三場冰機（花蓮、桃園、新店）之年減碳量；第一波四所冰機尚未計入。
+        ※ 2026 年＝2025 年查證值減去 1–10 月用電碳排放的同期減量 1,439 噸；其餘月份與範疇一暫以 2025 年計，全年待盤查確認。2027 為工程估算預估值，估算基於太陽能案場全數到位，以及已完成三場冰機（花蓮、桃園、新店）之年減碳量；第一波四所冰機尚未計入。
       </p>
     </div>
 
